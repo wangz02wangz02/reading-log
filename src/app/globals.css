@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Status colors */
+  --color-status-reading: #3b82f6;
+  --color-status-finished: #22c55e;
+  --color-status-want: #f59e0b;
+
+  /* Wood tones for bookshelf */
+  --color-wood-light: #8B6914;
+  --color-wood-medium: #6B4E0A;
+  --color-wood-dark: #4A350A;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --shadow-shelf: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-spine: 2px 2px 4px rgba(0, 0, 0, 0.2), inset -2px 0 4px rgba(0, 0, 0, 0.1);
+
+  /* Animations */
+  --animate-progress-fill: progress-fill 1s ease-out forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes progress-fill {
+  0% { width: 0%; }
+  100% { width: var(--progress-width); }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: var(--font-sans);
 }
