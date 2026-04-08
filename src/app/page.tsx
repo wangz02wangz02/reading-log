@@ -2,6 +2,7 @@ import CurrentlyReading from '@/components/dashboard/CurrentlyReading';
 import GoalProgress from '@/components/dashboard/GoalProgress';
 import RecentActivity from '@/components/dashboard/RecentActivity';
 import WeatherSuggestion from '@/components/dashboard/WeatherSuggestion';
+import BookNews from '@/components/dashboard/BookNews';
 import Link from 'next/link';
 
 export default function DashboardPage() {
@@ -28,6 +29,7 @@ export default function DashboardPage() {
         <div className="space-y-6">
           <GoalProgress />
           <WeatherSuggestion />
+          <BookNews />
         </div>
       </div>
     </div>
