@@ -22,7 +22,7 @@ export default function WeatherSuggestion() {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 p-6">
+      <div className="glass-card rounded-2xl p-6 shadow-glass">
         <div className="animate-pulse">
           <div className="h-5 w-48 bg-slate-100 rounded mb-3" />
           <div className="h-4 w-32 bg-slate-100 rounded" />
@@ -37,12 +37,12 @@ export default function WeatherSuggestion() {
   const emoji = getWeatherEmoji(weather.weatherCode);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6">
-      <div className="flex items-center gap-2 mb-4">
-        <span className="text-2xl">{emoji}</span>
+    <div className="glass-card rounded-2xl p-6 shadow-glass">
+      <div className="flex items-center gap-3 mb-4">
+        <span className="text-3xl">{emoji}</span>
         <div>
           <h2 className="text-lg font-semibold text-slate-800">Weather Picks</h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-400">
             {weather.description} · {weather.temperature}°C
           </p>
         </div>
@@ -50,20 +50,20 @@ export default function WeatherSuggestion() {
 
       {suggestions.length > 0 ? (
         <div className="space-y-2">
-          <p className="text-sm text-slate-500">Perfect weather for:</p>
+          <p className="text-sm text-slate-400">Perfect weather for:</p>
           {suggestions.map(book => (
             <Link
               key={book.id}
               href={`/book/${book.id}`}
-              className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+              className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/60 transition-all duration-200"
             >
               <div
-                className="w-2 h-8 rounded-full shrink-0"
+                className="w-1.5 h-8 rounded-full shrink-0"
                 style={{ backgroundColor: book.coverColor }}
               />
               <div className="min-w-0">
                 <p className="text-sm font-medium text-slate-700 truncate">{book.title}</p>
-                <p className="text-xs text-slate-500">{book.author}</p>
+                <p className="text-xs text-slate-400">{book.author}</p>
               </div>
             </Link>
           ))}

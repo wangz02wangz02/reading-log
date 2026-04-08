@@ -37,31 +37,31 @@ export default function StatsPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-10">
-      <h1 className="text-3xl font-bold text-slate-800 mb-8">Reading Stats</h1>
+      <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-8">Reading Stats</h1>
 
       {/* Overview cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-        <div className="bg-white rounded-xl border border-slate-200 p-5 text-center">
-          <p className="text-3xl font-bold text-slate-800">{books.length}</p>
+        <div className="glass-card rounded-2xl p-5 text-center hover:-translate-y-0.5 hover:shadow-card-hover transition-all duration-200">
+          <p className="text-3xl font-bold text-slate-800 tabular-nums">{books.length}</p>
           <p className="text-sm text-slate-500 mt-1">Total Books</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 text-center">
-          <p className="text-3xl font-bold text-blue-500">{statusCounts.reading}</p>
+        <div className="glass-card rounded-2xl p-5 text-center hover:-translate-y-0.5 hover:shadow-card-hover transition-all duration-200">
+          <p className="text-3xl font-bold text-blue-500 tabular-nums">{statusCounts.reading}</p>
           <p className="text-sm text-slate-500 mt-1">Reading</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 text-center">
-          <p className="text-3xl font-bold text-green-500">{statusCounts.finished}</p>
+        <div className="glass-card rounded-2xl p-5 text-center hover:-translate-y-0.5 hover:shadow-card-hover transition-all duration-200">
+          <p className="text-3xl font-bold text-green-500 tabular-nums">{statusCounts.finished}</p>
           <p className="text-sm text-slate-500 mt-1">Finished</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 text-center">
-          <p className="text-3xl font-bold text-slate-800">{totalPages.toLocaleString()}</p>
+        <div className="glass-card rounded-2xl p-5 text-center hover:-translate-y-0.5 hover:shadow-card-hover transition-all duration-200">
+          <p className="text-3xl font-bold text-slate-800 tabular-nums">{totalPages.toLocaleString()}</p>
           <p className="text-sm text-slate-500 mt-1">Pages Read</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Status breakdown */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="glass-card rounded-2xl p-6 shadow-glass">
           <h2 className="text-lg font-semibold text-slate-800 mb-4">By Status</h2>
           <div className="space-y-4">
             {(Object.entries(statusCounts) as [BookStatus, number][]).map(([status, count]) => {
@@ -86,7 +86,7 @@ export default function StatsPage() {
         </div>
 
         {/* Emoji breakdown */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="glass-card rounded-2xl p-6 shadow-glass">
           <h2 className="text-lg font-semibold text-slate-800 mb-4">Vibe Check</h2>
           <div className="grid grid-cols-3 gap-4">
             {emojiCounts.map(({ emoji, label, count }) => (
@@ -100,7 +100,7 @@ export default function StatsPage() {
         </div>
 
         {/* Genre distribution */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 md:col-span-2">
+        <div className="glass-card rounded-2xl p-6 shadow-glass md:col-span-2">
           <h2 className="text-lg font-semibold text-slate-800 mb-4">By Genre</h2>
           {genreEntries.length > 0 ? (
             <div className="space-y-3">
@@ -112,7 +112,7 @@ export default function StatsPage() {
                   </div>
                   <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-blue-400 rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-blue-500 to-violet-500 rounded-full transition-all duration-500"
                       style={{ width: `${(count / maxGenreCount) * 100}%` }}
                     />
                   </div>

@@ -45,7 +45,7 @@ export default function BookDetail({ book }: { book: Book }) {
           <p className="text-lg text-slate-500">by {book.author}</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className={`px-3 py-1 rounded-full text-sm font-medium ${statusConfig.textColor} ${statusConfig.bgLight}`}>
+          <span className={`px-3 py-1.5 rounded-full text-sm font-medium ${statusConfig.textColor} ${statusConfig.bgLight} backdrop-blur-sm`}>
             {statusConfig.label}
           </span>
         </div>
@@ -74,7 +74,7 @@ export default function BookDetail({ book }: { book: Book }) {
           </div>
           <div className="h-3 bg-slate-200 rounded-full overflow-hidden">
             <div
-              className="h-full bg-blue-500 rounded-full transition-all duration-500"
+              className="h-full bg-gradient-to-r from-blue-500 to-violet-500 rounded-full transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -119,7 +119,7 @@ export default function BookDetail({ book }: { book: Book }) {
       <div className="flex gap-3 pt-4 border-t border-slate-200">
         <button
           onClick={() => setEditing(true)}
-          className="bg-blue-500 hover:bg-blue-600 text-white rounded-lg px-6 py-2.5 font-medium transition-colors"
+          className="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white rounded-full px-7 py-3 font-semibold transition-all duration-200 shadow-lg shadow-blue-200"
         >
           Edit Book
         </button>
@@ -142,7 +142,7 @@ export default function BookDetail({ book }: { book: Book }) {
         ) : (
           <button
             onClick={() => setConfirmDelete(true)}
-            className="bg-white border border-red-200 text-red-600 hover:bg-red-50 rounded-lg px-6 py-2.5 font-medium transition-colors"
+            className="bg-white border border-red-200 text-red-600 hover:bg-red-50 rounded-full px-6 py-3 font-medium transition-all duration-200"
           >
             Delete
           </button>

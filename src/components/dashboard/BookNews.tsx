@@ -28,7 +28,7 @@ export default function BookNews() {
   }, []);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6">
+    <div className="glass-card rounded-2xl p-6 shadow-glass">
       <h2 className="text-lg font-semibold text-slate-800 mb-4">Trending Today</h2>
 
       {loading ? (
@@ -44,28 +44,28 @@ export default function BookNews() {
           ))}
         </div>
       ) : books.length > 0 ? (
-        <div className="space-y-3">
+        <div className="space-y-2">
           {books.map((book, i) => (
             <div
               key={i}
-              className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+              className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/60 transition-all duration-200"
             >
               {book.coverId ? (
                 <img
                   src={`https://covers.openlibrary.org/b/id/${book.coverId}-S.jpg`}
                   alt={book.title}
-                  className="w-8 h-12 object-cover rounded shadow-sm"
+                  className="w-8 h-12 object-cover rounded-md shadow-sm"
                 />
               ) : (
-                <div className="w-8 h-12 bg-slate-200 rounded flex items-center justify-center text-xs">
+                <div className="w-8 h-12 bg-slate-100 rounded-md flex items-center justify-center text-xs">
                   📖
                 </div>
               )}
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-slate-700 truncate">{book.title}</p>
-                <p className="text-xs text-slate-500 truncate">{book.author}</p>
+                <p className="text-xs text-slate-400 truncate">{book.author}</p>
               </div>
-              <span className="text-xs text-slate-400 shrink-0">#{i + 1}</span>
+              <span className="text-xs text-slate-300 font-semibold shrink-0">#{i + 1}</span>
             </div>
           ))}
         </div>

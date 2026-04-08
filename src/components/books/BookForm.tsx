@@ -67,8 +67,8 @@ export default function BookForm({ editBook }: BookFormProps) {
     }
   };
 
-  const inputClass = "w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-shadow";
-  const labelClass = "block text-sm font-medium text-slate-700 mb-1.5";
+  const inputClass = "w-full border border-slate-200/80 rounded-xl px-4 py-2.5 text-slate-800 bg-white/60 focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 focus:bg-white outline-none transition-all duration-200";
+  const labelClass = "block text-sm font-semibold text-slate-600 mb-1.5";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -233,14 +233,14 @@ export default function BookForm({ editBook }: BookFormProps) {
       <div className="flex gap-3 pt-2">
         <button
           type="submit"
-          className="bg-blue-500 hover:bg-blue-600 text-white rounded-lg px-8 py-2.5 font-medium transition-colors"
+          className="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white rounded-full px-8 py-2.5 font-semibold transition-all duration-200 shadow-lg shadow-blue-200 hover:shadow-xl"
         >
           {editBook ? 'Save Changes' : 'Add Book'}
         </button>
         <button
           type="button"
           onClick={() => router.back()}
-          className="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-lg px-8 py-2.5 font-medium transition-colors"
+          className="bg-white/60 border border-slate-200/80 text-slate-600 hover:bg-white rounded-full px-8 py-2.5 font-semibold transition-all duration-200"
         >
           Cancel
         </button>

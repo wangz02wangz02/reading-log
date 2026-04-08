@@ -20,7 +20,7 @@ export default function RecentActivity() {
 
   if (recent.length === 0) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 p-6">
+      <div className="glass-card rounded-2xl p-6 shadow-glass">
         <h2 className="text-lg font-semibold text-slate-800 mb-4">Recent Activity</h2>
         <p className="text-slate-400 text-sm">No activity yet.</p>
       </div>
@@ -28,29 +28,29 @@ export default function RecentActivity() {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6">
+    <div className="glass-card rounded-2xl p-6 shadow-glass">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-semibold text-slate-800">Recent Activity</h2>
-        <Link href="/timeline" className="text-sm text-blue-500 hover:text-blue-600">
+        <Link href="/timeline" className="text-sm text-blue-500 hover:text-blue-600 font-medium">
           View all →
         </Link>
       </div>
-      <div className="space-y-3">
+      <div className="space-y-2">
         {recent.map(activity => (
           <Link
             key={activity.id}
             href={`/book/${activity.bookId}`}
-            className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/60 transition-all duration-200"
           >
             <span className="text-lg">{ACTION_ICONS[activity.action] || '📖'}</span>
             <div className="flex-1 min-w-0">
               <p className="text-sm text-slate-700 truncate">
-                <span className="font-medium">{activity.bookTitle}</span>
+                <span className="font-semibold">{activity.bookTitle}</span>
                 {' · '}
-                <span className="text-slate-500">{activity.action}</span>
+                <span className="text-slate-400">{activity.action}</span>
               </p>
             </div>
-            <span className="text-xs text-slate-400 shrink-0">
+            <span className="text-xs text-slate-400 shrink-0 tabular-nums">
               {formatRelativeTime(activity.timestamp)}
             </span>
           </Link>

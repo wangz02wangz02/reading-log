@@ -15,12 +15,12 @@ export default function ShelfPage() {
     <div className="max-w-6xl mx-auto px-6 py-10">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-slate-800">My Bookshelf</h1>
-          <p className="text-slate-500 mt-1">{state.books.length} books in your library</p>
+          <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">My Bookshelf</h1>
+          <p className="text-slate-400 text-lg mt-1">{state.books.length} books in your library</p>
         </div>
         <Link
           href="/add"
-          className="bg-blue-500 hover:bg-blue-600 text-white rounded-lg px-6 py-2.5 font-medium transition-colors"
+          className="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white rounded-full px-7 py-3 font-semibold transition-all duration-200 shadow-lg shadow-blue-200"
         >
           + Add Book
         </Link>

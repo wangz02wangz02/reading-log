@@ -35,10 +35,10 @@ export default function GoalsPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-10">
-      <h1 className="text-3xl font-bold text-slate-800 mb-8">Reading Goals</h1>
+      <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-8">Reading Goals</h1>
 
       {/* Goal setter */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-8 mb-8">
+      <div className="glass-card rounded-2xl p-8 mb-8 shadow-glass">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-semibold text-slate-800">{currentYear} Goal</h2>
           {!editing && (
@@ -67,7 +67,7 @@ export default function GoalsPage() {
             </div>
             <button
               onClick={handleSave}
-              className="bg-blue-500 hover:bg-blue-600 text-white rounded-lg px-6 py-2.5 font-medium transition-colors"
+              className="bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white rounded-full px-7 py-3 font-semibold transition-all duration-200 shadow-lg shadow-blue-200"
             >
               Save Goal
             </button>
@@ -82,10 +82,9 @@ export default function GoalsPage() {
 
             <div className="h-4 bg-slate-100 rounded-full overflow-hidden mb-3">
               <div
-                className="h-full rounded-full transition-all duration-1000 ease-out"
+                className={`h-full rounded-full transition-all duration-1000 ease-out ${paceStatus === 'completed' ? 'bg-green-500' : 'bg-gradient-to-r from-blue-500 to-violet-500'}`}
                 style={{
                   width: `${progress}%`,
-                  backgroundColor: paceStatus === 'completed' ? '#22c55e' : '#3b82f6',
                 }}
               />
             </div>
@@ -100,7 +99,7 @@ export default function GoalsPage() {
       </div>
 
       {/* Finished books list */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6">
+      <div className="glass-card rounded-2xl p-6 shadow-glass">
         <h2 className="text-lg font-semibold text-slate-800 mb-4">
           Finished in {currentYear} ({finishedCount})
         </h2>
@@ -110,7 +109,7 @@ export default function GoalsPage() {
               <Link
                 key={book.id}
                 href={`/book/${book.id}`}
-                className="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-lg hover:bg-white/60 transition-all duration-200"
               >
                 <div
                   className="w-2 h-10 rounded-full shrink-0"

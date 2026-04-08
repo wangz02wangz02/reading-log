@@ -36,7 +36,7 @@ export default function TimelinePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-10">
-      <h1 className="text-3xl font-bold text-slate-800 mb-8">Timeline</h1>
+      <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-8">Timeline</h1>
 
       {sorted.length === 0 ? (
         <div className="text-center py-16">
@@ -63,7 +63,7 @@ export default function TimelinePage() {
                         </div>
 
                         {/* Content */}
-                        <div className="flex-1 bg-white rounded-xl border border-slate-200 p-4 min-w-0">
+                        <div className="flex-1 glass-card rounded-2xl p-4 min-w-0 shadow-glass">
                           <Link
                             href={`/book/${activity.bookId}`}
                             className="font-medium text-slate-800 hover:text-blue-600"

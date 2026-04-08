@@ -38,13 +38,13 @@ export default function BookPage({ params }: { params: Promise<{ id: string }> }
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">
-          <div className="bg-white rounded-2xl border border-slate-200 p-8">
+          <div className="glass-card rounded-2xl p-8 shadow-glass">
             <BookDetail book={book} />
           </div>
         </div>
 
         <div>
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sticky top-24">
+          <div className="glass-card rounded-2xl p-6 sticky top-24 shadow-glass">
             <h2 className="text-sm font-semibold text-slate-800 mb-4">Related Books</h2>
             <RelatedBooks title={book.title} author={book.author} />
           </div>

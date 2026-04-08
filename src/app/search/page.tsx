@@ -49,11 +49,11 @@ export default function SearchPage() {
     });
   }, [state.books, query, statusFilter, genreFilter, emojiFilter, sortBy]);
 
-  const selectClass = "border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none";
+  const selectClass = "rounded-xl bg-white/60 border border-white/80 px-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none backdrop-blur-sm transition-all duration-200";
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-10">
-      <h1 className="text-3xl font-bold text-slate-800 mb-8">Search & Filter</h1>
+      <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent mb-8">Search & Filter</h1>
 
       {/* Search bar */}
       <div className="mb-6">
@@ -62,7 +62,7 @@ export default function SearchPage() {
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="Search by title or author..."
-          className="w-full border border-slate-200 rounded-xl px-5 py-3 text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-lg"
+          className="w-full rounded-xl bg-white/60 border border-white/80 px-5 py-3 text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none text-lg backdrop-blur-sm transition-all duration-200"
         />
       </div>
 
@@ -93,7 +93,7 @@ export default function SearchPage() {
       </div>
 
       {/* Results */}
-      <p className="text-sm text-slate-500 mb-4">{results.length} book{results.length !== 1 ? 's' : ''} found</p>
+      <p className="text-sm text-slate-400 mb-4">{results.length} book{results.length !== 1 ? 's' : ''} found</p>
 
       {results.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
